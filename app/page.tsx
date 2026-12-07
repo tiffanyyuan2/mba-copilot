@@ -3,14 +3,16 @@
 import {
   ChevronDown,
   ChevronRight,
+  BookOpen,
   FileText,
   FolderUp,
+  GraduationCap,
   Menu,
   MessageSquarePlus,
   Send,
   Settings,
+  School,
   Sparkles,
-  Upload,
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -135,7 +137,7 @@ export default function Home() {
   // describes (e.g. a Public Blob store) takes longer to read than a 5-second banner.
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [sidebarWidth, setSidebarWidth] = useState(320); // Default 320px (was w-80 = 20rem = 320px)
+  const [sidebarWidth, setSidebarWidth] = useState(260); // Compact by default; still resizable.
   const [isResizing, setIsResizing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -726,7 +728,7 @@ export default function Home() {
     <PasswordGate>
       <div className="flex flex-col h-screen">
         {diagnostics && !diagnostics.ok && <SetupDiagnostics result={diagnostics} />}
-        <div className="flex flex-1 min-h-0 bg-slate-50">
+      <div className="flex flex-1 min-h-0 bg-columbia-50">
         {/* Error Banner */}
         {error && (
           <div className="fixed top-0 left-0 right-0 z-50 bg-red-500 text-white px-4 py-2 text-center text-sm">
@@ -754,9 +756,12 @@ export default function Home() {
             transition: isResizing ? 'none' : 'width 0.3s'
           }}
         >
-          <div className="p-4 border-b border-slate-200">
+          <div className="p-3 border-b border-columbia-100 bg-white/95">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-slate-800">Documents</h2>
+              <h2 className="flex items-center gap-2 font-semibold text-slate-800">
+                <School className="w-4 h-4 text-columbia-600" aria-hidden="true" />
+                Documents
+              </h2>
               <button
                 onClick={() => setSidebarOpen(false)}
                 className="p-1 hover:bg-slate-100 rounded lg:hidden"
@@ -773,7 +778,7 @@ export default function Home() {
                 ${uploadsOff ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               <input {...getInputProps()} />
-              <Upload className="w-6 h-6 mx-auto mb-2 text-slate-400" />
+              <BookOpen className="w-6 h-6 mx-auto mb-2 text-columbia-500" aria-hidden="true" />
               <p className="text-sm text-slate-600">
                 {isDragActive ? 'Drop files here' : 'Drag & drop files'}
               </p>
@@ -855,7 +860,7 @@ export default function Home() {
         {/* Main Chat Area */}
         <main className="flex-1 flex flex-col min-w-0">
           {/* Header */}
-          <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-4 flex items-center gap-4">
+          <header className="bg-white/95 border-b border-columbia-100 px-4 sm:px-6 py-4 flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
               className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
@@ -864,7 +869,10 @@ export default function Home() {
               <Menu className="w-5 h-5 text-slate-600" />
             </button>
             <div className="flex-1">
-              <h1 className="text-xl font-semibold text-slate-800">MBA Copilot</h1>
+              <div className="flex items-center gap-2">
+                <GraduationCap className="w-6 h-6 text-columbia-600" aria-hidden="true" />
+                <h1 className="text-xl font-semibold text-slate-800">School Work Assistant</h1>
+              </div>
               <div className="flex items-center gap-3">
                 <p className="text-sm text-slate-500 hidden sm:block">
                   Searching {searchScope}
@@ -919,9 +927,12 @@ export default function Home() {
           <div className="flex-1 overflow-y-auto p-4 sm:p-6">
             {messages.length === 0 ? (
               <div className="max-w-2xl mx-auto text-center py-8 sm:py-12">
-                <Sparkles className="w-12 h-12 mx-auto mb-4 text-columbia-500" />
+                <div className="flex justify-center items-center gap-2 mb-4 text-columbia-600">
+                  <GraduationCap className="w-12 h-12" aria-hidden="true" />
+                  <Sparkles className="w-7 h-7 self-start" aria-hidden="true" />
+                </div>
                 <h2 className="text-2xl font-semibold text-slate-800 mb-2">
-                  Welcome to MBA Copilot
+                  Welcome to School Work Assistant
                 </h2>
                 <p className="text-slate-600 mb-8">
                   Upload your course materials and ask questions. I&apos;ll help you understand
